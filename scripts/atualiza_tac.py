@@ -10,7 +10,9 @@ ACR = {'HTC', 'LG', 'ZTE', 'TCL', 'BLU', 'HP', 'IBM', 'NEC', 'BQ', 'CAT', 'RCA',
 KEEP_UP = {'HTC', 'LG', 'ZTE', 'TCL', 'BLU', 'HP', 'IBM', 'NEC', 'BQ', 'RCA', 'NIU', 'POCO', 'OPPO', 'BLU', 'HMD', 'CMF'}
 YEAR = re.compile(r'((?:19|20)\d\d)$')
 
+SPECIAL = {'IPHONE': 'iPhone', 'IPAD': 'iPad', 'IPOD': 'iPod', 'IMAC': 'iMac', 'MACBOOK': 'MacBook', 'AIRPODS': 'AirPods'}
 def word(w):
+    if w.upper() in SPECIAL: return SPECIAL[w.upper()]
     if any(ch.isdigit() for ch in w) or w in KEEP_UP or not w.isupper(): return w
     return w.capitalize()
 

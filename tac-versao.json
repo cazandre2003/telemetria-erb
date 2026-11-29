@@ -1,10 +1,10 @@
 {
  "fonte": "github.com/MoazEb/tac-database (MIT)",
- "versao": "fed47bd34105ffbe",
+ "versao": "81085ff66a28b080",
  "tacs": 275848,
  "modelos": 150108,
- "bytes": 1838964,
+ "bytes": 1838906,
  "origemSha256": "eb40af1dc0681de9cf5e193dc306eab879648f67c0bb61f7c151e9493564d169",
- "geradoEm": "2026-11-29T02:26:54Z",
- "verificadoEm": "2026-11-29T02:26:54Z"
+ "geradoEm": "2026-11-29T02:29:24Z",
+ "verificadoEm": "2026-11-29T02:29:24Z"
 }
