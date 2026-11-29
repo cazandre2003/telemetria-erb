@@ -1,0 +1,31 @@
+name: Atualiza base de TACs
+on:
+  schedule:
+    - cron: "43 10 * * 1"   # segundas, 07:43 (Brasília)
+  workflow_dispatch:
+    inputs:
+      forcar:
+        description: "Gerar de novo mesmo sem mudança na origem"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: { group: tac, cancel-in-progress: false }
+jobs:
+  atualiza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Gerar base compacta a partir do MoazEb/tac-database
+        run: python scripts/atualiza_tac.py ${{ inputs.forcar && '--forcar' || '' }}
+      - name: Publicar
+        run: |
+          git config user.name  "TelemetrIA bot"
+          git config user.email "telemetria-bot@users.noreply.github.com"
+          git add tac.gz tac-versao.json
+          if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
+          git commit -m "Base de TACs: $(python -c "import json;v=json.load(open('tac-versao.json'));print(v['tacs'],'TACs ·',v['geradoEm'][:10])")"
+          git pull --rebase && git push
